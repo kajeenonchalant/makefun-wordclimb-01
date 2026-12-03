@@ -1,0 +1,61 @@
+# Wordclimb
+
+**The word ladder with a score to settle.** Climb from one word to another, one letter at a
+time — and get paid for the letters you place.
+
+Wordclimb takes the classic word ladder and gives it a route-finding twist: every letter you
+place scores its value (common letters pay 1, a Q or Z pays 10), your rope is only par + 3
+steps long, and the summit meter always shows the true shortest distance still to climb. So a
+climb is never a guessing game — it is a choice, on every step, between the short line and the
+lucrative one. Finish at par for three stars.
+
+## How to play
+
+1. Pick a climb from the trail: a base word (CAT) and a summit word (DOG).
+2. Change exactly one letter per step. Click a letter tile (or move with ← →), then press a
+   letter — on your keyboard or the on-screen one. Every step must land on a real word, and the
+   on-screen keyboard lights up **green** for every letter that works where the lit tile stands.
+3. Letters pay: the letter you place scores its value. The meter shows the steps left on a
+   shortest route and the rope shows the steps you have left. Run out of rope and the climb ends.
+4. Stuck? The guide's hint names the next word on a shortest route for 15 pts. Backspace (or
+   Undo) takes a step back.
+
+Twelve climbs, gentle first: First Steps (HOT → DOG), Cat to Dog, Love and Hate, King to Fool,
+and the long ridge, Dawn to Dusk. Stars and best scores are kept between visits.
+
+## Run it
+
+The game is plain static files under `game/` — no build step, no network. Serve the folder and
+open it in a desktop browser:
+
+```sh
+node serve.ts            # then open http://localhost:8080
+```
+
+Any static file server pointed at `game/` does the same job.
+
+## Hand it in
+
+`main.ts` (Node 22, standard library only) copies `game/` and `screenshots/` to the output
+directory and writes `dossier.json` there with `buildDossier` from `vendor/makefun-game.ts`:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+## Layout
+
+- `game/index.html` — the page and its three screens: title & how-to, the climb, the summit.
+- `game/style.css` — the dusk-over-the-ridge look.
+- `game/src/dictionary.js` — the climbers' dictionary (~1,260 common words) and the
+  breadth-first search that proves routes and pars.
+- `game/src/ladders.js` — the twelve climbs, letter values, rope and star rules.
+- `game/src/state.js` — a climb in progress: legal steps, scoring, hints, undo.
+- `game/src/render.js` — the trail map, ladder rungs, letter tiles and the lighting keyboard.
+- `game/src/input.js` — physical-keyboard controls.
+- `game/src/sound.js` — small WebAudio chimes, no audio files.
+- `game/src/main.js` — screens, progress, feedback messages, and the `?shot=` scenes the
+  screenshots in `screenshots/` were taken from (`shots.json` lists them).
+- `vendor/makefun-game.ts` — the dossier library, as shipped in the bounty kit.
+
+MIT licensed — see `LICENSE`.

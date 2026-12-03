@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordclimb — the word ladder with a score to settle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <span id="logo">⛰ WORDCLIMB</span>
+    <span id="total-score">0 pts · 0★</span>
+    <button id="btn-sound" type="button" title="Sound on or off">🔊</button>
+  </header>
+
+  <section id="screen-title" class="screen">
+    <h1>WORDCLIMB</h1>
+    <p class="tagline">The word ladder with a score to settle. Climb from one word to another,
+      one letter at a time — and get paid for the letters you place.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Pick a climb.</strong> Each starts at a base word (CAT) and ends at a summit word (DOG).</li>
+        <li><strong>Change exactly one letter per step.</strong> Click a letter tile (or use ← →),
+          then press a letter. Every step must land on a real word — the keyboard lights up
+          <span class="keyhint">green</span> for every letter that works, so you can always see your moves.</li>
+        <li><strong>Letters pay.</strong> The letter you place scores its value: common letters pay 1,
+          rare ones pay up to 10 (Q and Z). Short routes and pricey letters both win — choose your line.</li>
+        <li><strong>Mind the rope.</strong> You have par + 3 steps. Finish at par for ★★★.
+          Stuck? A hint from the guide costs 15 pts; Backspace takes a step back.</li>
+      </ol>
+      <p class="howto-note">The twist: it is not just finishing the ladder — it is the route you take up it.
+        The meter always shows the true distance to the summit, so every step is a decision, never a guess.</p>
+    </div>
+
+    <button id="btn-continue" type="button" class="big">Start climbing</button>
+    <h2 class="trail-title">The trail — 12 climbs</h2>
+    <div id="trail"></div>
+  </section>
+
+  <section id="screen-climb" class="screen hidden">
+    <div class="climb-head">
+      <div>
+        <h2 id="climb-name">Climb</h2>
+        <p id="climb-blurb"></p>
+      </div>
+      <div class="climb-facts">
+        <div id="climb-route"></div>
+        <div id="climb-par"></div>
+        <div id="climb-score"></div>
+      </div>
+    </div>
+    <p id="meter"></p>
+    <div id="rope" title="Rope: steps you have left"></div>
+    <ol id="ladder"></ol>
+    <div id="tiles" class="tiles"></div>
+    <p id="message" class="message"></p>
+    <div id="keyboard"></div>
+    <div class="climb-buttons">
+      <button id="btn-hint" type="button">Hint</button>
+      <button id="btn-undo" type="button">↩ Undo step</button>
+      <button id="btn-restart" type="button">Restart climb</button>
+      <button id="btn-quit" type="button">Back to trail</button>
+    </div>
+  </section>
+
+  <section id="screen-summit" class="screen hidden">
+    <h2 id="summit-title">Summit!</h2>
+    <p id="summit-stars" class="stars"></p>
+    <div id="summit-lines"></div>
+    <div class="paths">
+      <p><strong>Your route:</strong> <span id="path-yours"></span></p>
+      <p><strong>A shortest route:</strong> <span id="path-best"></span></p>
+    </div>
+    <div class="climb-buttons">
+      <button id="btn-next" type="button" class="big">Next climb →</button>
+      <button id="btn-replay" type="button">Climb it again</button>
+      <button id="btn-trail" type="button">Back to trail</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
