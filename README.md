@@ -4,14 +4,15 @@
 [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/kajeenonchalant/makefun-wordclimb-01/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 [![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/kajeenonchalant/makefun-wordclimb-01/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-**The word ladder with a score to settle.** Climb from one word to another, one letter at a
-time — and get paid for the letters you place.
+**The word ladder with a score to settle.** Wordclimb is a word ladder: climb from a base
+word to a summit word by changing exactly one letter per step, landing on a real word every
+time — CAT to DOG, one rung at a time.
 
-Wordclimb takes the classic word ladder and gives it a route-finding twist: every letter you
-place scores its value (common letters pay 1, a Q or Z pays 10), your rope is only par + 3
-steps long, and the summit meter always shows the true shortest distance still to climb. So a
-climb is never a guessing game — it is a choice, on every step, between the short line and the
-lucrative one. Finish at par for three stars.
+The twist: letters pay their value (common letters pay 1, a Q or Z pays 10), so on every step
+you choose between the short route and the lucrative one — and the rope is only par + 3 steps,
+while the summit meter always shows the true shortest distance left. Twelve climbs run from
+gentle 2-step warm-ups to the 6-step Dawn to Dusk ridge. Reach the summit word before the
+rope runs out — and finish at par for ★★★.
 
 ## How to play
 
@@ -58,8 +59,9 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - `game/src/render.js` — the trail map, ladder rungs, letter tiles and the lighting keyboard.
 - `game/src/input.js` — physical-keyboard controls.
 - `game/src/sound.js` — small WebAudio chimes, no audio files.
-- `game/src/main.js` — screens, progress, feedback messages, and the `?shot=` scenes the
-  screenshots in `screenshots/` were taken from (`shots.json` lists them).
+- `game/src/main.js` — screens, progress, feedback messages, and the four `?shot=` scenes
+  (title, climb, trail, summit) the screenshots in `screenshots/` were taken from
+  (`shots.json` lists them).
 - `vendor/makefun-game.ts` — the dossier library, as shipped in the bounty kit.
 
 MIT licensed — see `LICENSE`.

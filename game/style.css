@@ -40,28 +40,31 @@ body {
 .hidden { display: none; }
 
 h1 {
-  font-size: 58px; margin: 18px 0 4px; letter-spacing: 0.06em; text-align: center;
+  font-size: 42px; margin: 8px 0 2px; letter-spacing: 0.06em; text-align: center;
   color: var(--paper); text-shadow: 0 3px 0 var(--amber-deep);
 }
-.tagline { text-align: center; color: var(--muted); font-size: 18px; max-width: 620px; margin: 6px auto 20px; }
+.tagline { text-align: center; color: var(--muted); font-size: 17px; max-width: 620px; margin: 4px auto 12px; }
 
 .howto {
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-  padding: 16px 22px 10px; max-width: 680px; margin: 0 auto 18px;
+  padding: 12px 22px 8px; max-width: 680px; margin: 0 auto 12px;
 }
-.howto h2 { margin: 2px 0 8px; color: var(--amber); font-size: 20px; }
-.howto ol { margin: 0; padding-left: 22px; line-height: 1.45; }
-.howto li { margin-bottom: 7px; }
-.howto-note { color: var(--muted); }
+.howto h2 { margin: 2px 0 6px; color: var(--amber); font-size: 20px; }
+.howto ol { margin: 0; padding-left: 22px; line-height: 1.35; }
+.howto li { margin-bottom: 5px; }
+.howto-note {
+  color: var(--amber); font-size: 17px; font-weight: 700; line-height: 1.4;
+  border-left: 4px solid var(--amber); padding-left: 12px; margin: 10px 0 6px;
+}
 .keyhint { color: var(--green); font-weight: 700; }
 
 .big {
-  display: block; margin: 14px auto; background: var(--amber); color: #221806; border: 0;
-  font-size: 19px; font-weight: 800; padding: 12px 30px; border-radius: 999px; cursor: pointer;
+  display: block; margin: 10px auto; background: var(--amber); color: #221806; border: 0;
+  font-size: 19px; font-weight: 800; padding: 11px 30px; border-radius: 999px; cursor: pointer;
 }
 .big:hover { background: var(--amber-deep); color: #fff; }
 
-.trail-title { text-align: center; color: var(--muted); font-size: 17px; margin: 22px 0 10px; }
+.trail-title { text-align: center; color: var(--muted); font-size: 17px; margin: 12px 0 8px; }
 #trail { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .trail-climb {
   text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
@@ -143,6 +146,15 @@ h1 {
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   padding: 12px 18px; max-width: 640px; margin: 16px auto; text-align: left; line-height: 1.5;
 }
+.summit-verdict { font-size: 18px; font-weight: 700; margin: 10px auto 2px; max-width: 640px; }
+.summit-verdict.good { color: var(--green); }
+.summit-verdict.bad { color: var(--amber); }
+#summit-ladder {
+  list-style: none; margin: 14px 0 4px; padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 5px; align-items: center;
+}
+#summit-ladder .rung { justify-content: center; }
 #screen-summit .climb-buttons { justify-content: center; }
 
 .shake { animation: shake 0.3s ease-in-out; }

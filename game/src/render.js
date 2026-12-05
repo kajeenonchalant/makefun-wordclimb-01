@@ -124,6 +124,19 @@ export function drawClimb(view, state, selected) {
   view.hint.textContent = `Hint (−${HINT_COST} pts)`;
 }
 
+/** A one-line verdict for the summit screen, derived from how the climb actually ended. */
+function summitVerdict(state) {
+  const taken = stepsTaken(state);
+  const par = state.climb.par;
+  if (state.summited && taken <= par) {
+    return `Perfect line — you matched par ${par} exactly and earned all three stars.`;
+  }
+  if (state.summited) {
+    return `Summit reached the long way round — ${taken} steps against par ${par}, but the top is the top.`;
+  }
+  return `The rope ran out — you end standing on ${currentWord(state).toUpperCase()}, short of the summit.`;
+}
+
 /** The summit screen: stars, the score's story, and your route beside a shortest one. */
 export function drawSummit(view, state, bestRoute, isLastClimb) {
   const climb = state.climb;
@@ -140,5 +153,12 @@ export function drawSummit(view, state, bestRoute, isLastClimb) {
   lines.forEach((line) => view.lines.append(el('p', '', line)));
   view.yours.textContent = state.path.map((w) => w.toUpperCase()).join(' › ');
   view.best.textContent = bestRoute === null ? '—' : bestRoute.map((w) => w.toUpperCase()).join(' › ');
+  // The climbed route as a ladder of rungs, reusing the climb screen's chip style:
+  // the changed letter of each step is highlighted and its points ride alongside as +N.
+  if (view.ladder) drawLadder(view.ladder, state);
+  if (view.verdict) {
+    view.verdict.textContent = summitVerdict(state);
+    view.verdict.className = state.summited ? 'summit-verdict good' : 'summit-verdict bad';
+  }
   view.next.style.display = state.summited && !isLastClimb ? '' : 'none';
 }

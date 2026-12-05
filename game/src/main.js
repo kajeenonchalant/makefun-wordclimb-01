@@ -1,7 +1,7 @@
 // Wordclimb's conductor: it owns the player's progress (stars and best scores, kept in
 // localStorage), switches between the title, climb and summit screens, feeds the player's
 // letters into state.js, and answers every move with a message a player can act on. It also
-// stages the three fixed scenes the maker's screenshots are taken from (?shot=title|climb|summit).
+// stages the four fixed scenes the maker's screenshots are taken from (?shot=title|climb|trail|summit).
 
 import { CLIMBS } from './ladders.js';
 import { candidateWord, currentWord, distanceToSummit, finishStars, hintWord, shortestRoute, startClimb, tryStep, undoStep } from './state.js';
@@ -157,6 +157,7 @@ function finishClimb() {
   drawSummit({
     title: $('summit-title'), stars: $('summit-stars'), lines: $('summit-lines'),
     yours: $('path-yours'), best: $('path-best'), next: $('btn-next'),
+    ladder: $('summit-ladder'), verdict: $('summit-verdict'),
   }, state, shortestRoute(state.climb), climbIndex === CLIMBS.length - 1);
   show('summit');
   detachInput?.();
@@ -187,6 +188,12 @@ function stageShot(kind) {
     selected = 1;
     say('+4 pts for H — you stand on HIVE. Two steps from the summit: can you find them?', 'good');
     refreshClimb();
+  } else if (kind === 'trail') {
+    // A believable mid-campaign trail: seven climbs done, five still waiting,
+    // so the map shows a spread of stars and best scores and the top bar totals them.
+    progress.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 3, 6: 1 };
+    progress.scores = { 0: 68, 1: 74, 2: 55, 3: 81, 4: 47, 5: 77, 6: 39 };
+    drawTitle();
   } else if (kind === 'summit') {
     beginClimb(3); // Cat to Dog, climbed on the shortest route
     for (const word of ['bat', 'bag', 'bog', 'dog']) tryStep(state, word);
